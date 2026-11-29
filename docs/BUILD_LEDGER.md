@@ -71,6 +71,8 @@ Goal: the real node's readings appear on the website and feed the plan-to-sale c
 - [ ] **HW-E** (25 Nov partial: broker outage buffering shown, recovery not run because the Mac left the hotspot; record `firmware/records/HW-E_partial_broker_outage_2026-11-25.txt`. Node linked to a fictional 1 kg demo lot, assessment UNKNOWN while AMBIENT) salt calibration, settling time, outage tests (BUILD_GUIDE H4–H5), records in `firmware/records/`
 - [ ] **HW-F** close the box, link to a lot, then the week run in grain (H6)
 
+- [x] **WhatsApp (28–29 Nov)** Meta app, test number, six templates submitted, webhook verified; BUG-013 fixed (proxy dropped the signature); Meta sending blocked by business verification (131031, O77). Twilio Sandbox route built (A2, CHAT-57, `130bb84`, 10 tests, prod check) and deployed; free trial refuses plain text (21654). **CHAT-58: demo uses the manager handover; automatic sending switched off on the live server.** Live test on app.kisaniti.in: fictional farmer with the owner's own number, WhatsApp consent, 500 kg lot, prices imported (6,678 rows, pending hand check), plan approved, message prepared, handover link opened in WhatsApp Web. Note: one wrong "I sent it" report was recorded by the agent and corrected at once by a NOT_SENT event (append-only history kept)
+
 ### C. Rest of the product and the final demo
 
 - [ ] **P-1** hold-or-sell advice (not built; contract first, needs its parameter decisions)
