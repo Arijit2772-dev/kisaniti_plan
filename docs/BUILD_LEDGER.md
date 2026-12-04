@@ -115,6 +115,7 @@ Message to paste into a new chat:
 - Fictional data only. No real farmer data before the privacy controls and a legal review.
 
 - Next.js 16.4.2 now stops `npm run build` after compiling with a notice that this version has a known security vulnerability (4 Dec). The output in `.next/` is complete; the upgrade is the owner's decision (not done).
+- CI runs `mypy src tests`; locally run `mypy src tests` too, not only `src` (b045ec1 failed on test typing).
 - The public demo cannot be a nightly reset: the ledger, plans, contacts, consents, delivery records, sales and audit log are append-only by trigger (CHAT-60).
 
 ## 4. Commands that work
