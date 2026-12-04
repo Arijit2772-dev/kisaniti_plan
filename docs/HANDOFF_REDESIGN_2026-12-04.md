@@ -6,6 +6,12 @@ Read this, then `AGENTS.md` and `docs/BUILD_LEDGER.md`. Repos: `~/Documents/kisa
 
 > Continue KisanNiti from `~/Documents/kisaniti/docs/HANDOFF_REDESIGN_2026-12-04.md`. The real repos are in ~/Documents (kisaniti, kisaniti_implementation, kisaniti_research_paper); sem_7/kisaniti is an old copy, don't use it. Pull all three (`git pull --rebase --autostash`), read kisaniti/AGENTS.md, kisaniti/docs/BUILD_LEDGER.md and this hand-over file, then run `git status` in kisaniti_implementation: uncommitted redesign work may be in the working tree; finish it, do not throw it away. Do the "Still to do" list in order. Rules: never repeat passwords, tokens or phone numbers in chat or git; I click every confirm dialog myself; no new npm packages (installing them was refused; icons are hand-drawn in `frontend/src/components/Icon.tsx`); do not write "fictional" anywhere visible; commit only your own files, push, check CI, update BUILD_LEDGER.md at the end. Hardware (HW-E, HW-F, salt jar) is out of scope.
 
+## State at the latest update (4 Dec, later)
+
+- Live: `5d1937a` (simple version with hold-or-sell). Pushed and CI green: `a63a91f` (red redesign: icons, one-line answers, map, WhatsApp buttons). Pushed: `2b1f120` **green harvest branding** from the owner's emblem (made by a parallel agent that could not use git or SSH; committed from the Claude session). **Green is now the brand**; red is superseded. A background job deploys `2b1f120` when its CI is green.
+- Next: check `/api/v1/meta` shows `2b1f120…`, then `python3 scripts/seed_public_demo.py` **once**, then the live checks (items 10–12 below).
+- Only one agent may deploy or seed at a time. The demo seed is append-only.
+
 ## What the owner asked for (4 Dec, in their words, condensed)
 
 - Build everything except hardware; it must be ready to present.
