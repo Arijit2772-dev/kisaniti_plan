@@ -194,3 +194,11 @@ Manuscript prose uses passive or impersonal academic phrasing, superseding older
 
 **Classification:** DESIGN DECISION — user decision (attached the group's published ICDPN 2025 paper as the reference).<br>
 **Decision:** The single paper follows that format: Springer LNNS/LNCS conference style, about 11 pages including references, with the section structure of the reference paper. Page budget and cut order: [THE_ONE_PAPER §4](../paper/THE_ONE_PAPER.md). The exact conference and page limit are still to be confirmed with the supervisor.
+
+## SALE-DATES-2026-12-04 — plan sale dates count from today, 4 December 2026
+
+**Classification:** DESIGN DECISION — explicit owner decision (chose "count from today" over "skip past dates" when plans suggested 1 Dec on 4 Dec).<br>
+**Problem:** sale dates were counted from the newest price day (30 Nov), so with prices 4 days old a plan offered 1 Dec, a day already past.<br>
+**Decision (`SALE_DATES_FROM_TODAY_V1`):** in the product a horizon h (1, 7 or 14 days) targets today (IST) + h. When the newest price is g days old, the forecast is made at lead g + h and its error pairs and ranges are taken at that lead (so ranges widen honestly with stale data). The forecast method, the horizons offered and the research protocol (origin + h) are unchanged. The warning `PRICE_DATA_OLDER_THAN_TODAY` now says that each forecast looks g days further ahead.<br>
+**Contract:** [L3_PLAN_CONTRACT_v1](../contracts/L3_PLAN_CONTRACT_v1.md) `BASELINE_FORECAST_V1` row amended. Plans stored before the change keep their dates (plans are immutable).
+
