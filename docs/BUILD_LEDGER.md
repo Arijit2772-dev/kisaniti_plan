@@ -1,6 +1,6 @@
 # Build ledger — where the work stands, so nothing is done twice
 
-Read this first in a new session, after `NEW_CHAT_START.md`. Updated at the end of every working step. Repos are in `~/Documents` (`kisaniti`, `kisaniti_implementation`, `kisaniti_research_paper`); the session folder `sem_7/kisaniti` is an old copy and must not be used. The owner will change the UI later: do not polish pages; build function and tests.
+Read this first in a new session, after `NEW_CHAT_START.md`. Updated at the end of every working step. Repos are in `~/Documents` (`kisaniti`, `kisaniti_implementation`, `kisaniti_research_paper`); the session folder `sem_7/kisaniti` is an old copy and must not be used. The manager-first redesign (CHAT-62, green branding) is live; what remains is UI polish and hardware, plus owner decisions (real transport table, live price feed, Meta WhatsApp verification, Next.js upgrade, coordinates for 73 mandis).
 
 ## 1. Done (with evidence)
 
@@ -25,6 +25,8 @@ Read this first in a new session, after `NEW_CHAT_START.md`. Updated at the end 
 | CHAT-59 fixes (4 Dec) | done, deployed | operator `reset-password` (`5ce2d20`), uptime check every 30 min from GitHub (`.github/workflows/uptime.yml`), BUG-010 sign-out race fixed (`c42a70f`) | 58 access tests; uptime manual run green; browser test green at both widths |
 | Public read-only demo (CHAT-60, access/v1 amendment A2) | done | demo VIEWER of a fictional FPO, password fixed after the first change (403 `DEMO_ACCOUNT`), login box on the sign-in page from `KN_DEMO_USERNAME`/`KN_DEMO_PASSWORD`, `scripts/seed_public_demo.py` (`--local` to try on the Mac) (`2fb0667`) | 59 access tests; CI curl check AD-T05; local seed run |
 | Hold-or-sell v1 (CHAT-61, holdsell/v1) | done | `backend/src/kisaniti_api/holdsell/`, `contracts/holdsell/v1/`, `frontend/src/components/HoldSellPanel.tsx` (`b045ec1`) | 9 tests (514 backend total); browser test |
+| Manager-first website redesign (CHAT-62) | done, live | one-line answer on every page, tiles and stock bars, Punjab map with mandis (13 of 86 have coordinates), numbered new-plan form, fairness meters, WhatsApp icon on send buttons, transport ₹35.00/quintal prefilled as "assumed usual cost"; red version `a63a91f` superseded by **green harvest branding** from the owner's emblem `2b1f120` (Batala photo, CC BY-SA, credited) | CI green; live `/api/v1/meta` build `2b1f120`, contracts include `holdsell/v1` |
+| Live public demo seeded (4 Dec) | done, once (append-only: never seed again) | demo FPO, 6 members, 7 lots, 1 approved plan; sign-in page shows "Try the public demo" | live check: viewer sees lots and plan; hold-or-sell with 35.00 gives "No reliable signal" at 375/1280 px; viewer write 403, change-password 403 `DEMO_ACCOUNT`; product report `docs/reports/2026-12-04_CHAT-60-62_live_acceptance.md` |
 | CI | 5 jobs (core, backend, ingestion, frontend, stack incl. the chain, its sabotaged run, and the smoke through the website with a fixture price release) | `.github/workflows/ci.yml` | check the latest run after the slice-1 push |
 
 The complete step list with owners is [ROADMAP_ALL_STEPS.md](ROADMAP_ALL_STEPS.md); this ledger keeps only the queue of what is taken next.
@@ -117,6 +119,12 @@ Message to paste into a new chat:
 - Next.js 16.4.2 now stops `npm run build` after compiling with a notice that this version has a known security vulnerability (4 Dec). The output in `.next/` is complete; the upgrade is the owner's decision (not done).
 - CI runs `mypy src tests`; locally run `mypy src tests` too, not only `src` (b045ec1 failed on test typing).
 - The public demo cannot be a nightly reset: the ledger, plans, contacts, consents, delivery records, sales and audit log are append-only by trigger (CHAT-60).
+
+- Next.js: data fetched in the root layout must sit inside `<Suspense>` (the build fails with "uncached data outside Suspense"); `Date.now()` during render fails lint `react-hooks/purity` (use a module-level helper); values imported by a server component cannot come from a `"use client"` file.
+- New npm packages are refused by the permission check: icons are hand-drawn in `frontend/src/components/Icon.tsx`.
+- GitHub sometimes starts no CI run for a push: push an empty commit; read results with `gh api repos/Arijit2772-dev/kisaniti_implementation/commits/<sha>/check-runs`.
+- Only one agent deploys or seeds at a time. Codex's desktop sessions could not write `.git` or use SSH even with `danger-full-access` in `~/.codex/config.toml`: do git, deploy and seed from Claude or a terminal.
+- Hand-over for the redesign: `docs/HANDOFF_REDESIGN_2026-12-04.md`.
 
 ## 4. Commands that work
 
