@@ -22,6 +22,9 @@ Read this first in a new session, after `NEW_CHAT_START.md`. Updated at the end 
 | Research: forecasting evaluation kit (pairs, baselines, metrics, conformal, DM-HLN, Holm, bootstrap), synthetic tests only, no model run on prices | done; 8 open choices and a pair-count inconsistency await you (O70) | research repo `layers/L3a_forecasting/{evalkit,test_evalkit,count_eligible_pairs}.py`, `EVALKIT_ASSUMPTIONS.md` | 21 tests; 10 planted code changes caught |
 | Research: parser B.1, index B.4, hand-check sheet, protocol draft, MSP table, Ladhar check | done | research repo | see OPEN_ITEMS, STATUS |
 | Hardware build spec, hosting plan, demo plan, traceability rules | written | planning `docs/` | — |
+| CHAT-59 fixes (4 Dec) | done, deployed | operator `reset-password` (`5ce2d20`), uptime check every 30 min from GitHub (`.github/workflows/uptime.yml`), BUG-010 sign-out race fixed (`c42a70f`) | 58 access tests; uptime manual run green; browser test green at both widths |
+| Public read-only demo (CHAT-60, access/v1 amendment A2) | done | demo VIEWER of a fictional FPO, password fixed after the first change (403 `DEMO_ACCOUNT`), login box on the sign-in page from `KN_DEMO_USERNAME`/`KN_DEMO_PASSWORD`, `scripts/seed_public_demo.py` (`--local` to try on the Mac) (`2fb0667`) | 59 access tests; CI curl check AD-T05; local seed run |
+| Hold-or-sell v1 (CHAT-61, holdsell/v1) | done | `backend/src/kisaniti_api/holdsell/`, `contracts/holdsell/v1/`, `frontend/src/components/HoldSellPanel.tsx` (`b045ec1`) | 9 tests (514 backend total); browser test |
 | CI | 5 jobs (core, backend, ingestion, frontend, stack incl. the chain, its sabotaged run, and the smoke through the website with a fixture price release) | `.github/workflows/ci.yml` | check the latest run after the slice-1 push |
 
 The complete step list with owners is [ROADMAP_ALL_STEPS.md](ROADMAP_ALL_STEPS.md); this ledger keeps only the queue of what is taken next.
@@ -110,6 +113,9 @@ Message to paste into a new chat:
 - Count examples and tests before writing a number in a commit message (three were wrong: count with `ls … | wc -l` first).
 - A mutation run that shows no failure may simply not have applied: grep the file for the edit before believing it.
 - Fictional data only. No real farmer data before the privacy controls and a legal review.
+
+- Next.js 16.4.2 now stops `npm run build` after compiling with a notice that this version has a known security vulnerability (4 Dec). The output in `.next/` is complete; the upgrade is the owner's decision (not done).
+- The public demo cannot be a nightly reset: the ledger, plans, contacts, consents, delivery records, sales and audit log are append-only by trigger (CHAT-60).
 
 ## 4. Commands that work
 
